@@ -12,7 +12,7 @@
     "webhook": "tsx --env-file=.env scripts/set-webhook.ts"
   },
   "dependencies": {
-    "@types/node":"^22.0.0",
+    "@types/node": "^22.0.0",
     "@hono/node-server": "^2.1.11",
     "drizzle-orm": "^0.45.4",
     "grammy": "^1.48.0",
