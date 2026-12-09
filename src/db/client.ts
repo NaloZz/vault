@@ -1,7 +1,7 @@
 import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
-import * as schema from './schema';
-import { env } from '../env';
+import * as schema from './schema.js';
+import { env } from '../env.js';
 
 // prepare:false — чтобы работало через пулеры (Neon/pgbouncer в transaction mode).
 // На serverless одно соединение на инстанс, на обычном Node — пул.
