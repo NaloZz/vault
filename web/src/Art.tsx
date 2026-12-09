@@ -29,7 +29,7 @@ export function DwellerPortrait({ id, size = 46, className = '' }: { id: number;
   const [available, setAvailable] = useState(true);
   const gender = id % 2 === 0 ? 'm' : 'f';
   if (!available) return <DwellerAvatar id={id} size={size} className={className} />;
-  return <img className={`dweller-portrait ${className}`} src={`/assets/dweller_${gender}.png`} width={Math.round(size * .76)} height={size} alt="" onError={() => setAvailable(false)} />;
+  return <img className={`dweller-portrait ${className}`} src={`/assets/dweller_${gender}.png`} style={{ height: size, width: 'auto' }} alt="" onError={() => setAvailable(false)} />;
 }
 
 export function SpyAgent({ onClick }: { onClick: () => void }) {
