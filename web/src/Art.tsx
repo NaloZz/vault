@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState } from 'react';
 
 const SKIN = ['#f2c29b', '#d99468', '#aa6848', '#f0cfaa', '#83513a'];
 const HAIR = ['#34251f', '#d2a044', '#713b2b', '#181b1d', '#c9c2a8', '#a75732'];
@@ -6,12 +6,12 @@ const ink = '#211c18';
 
 function seeded(id: number, factor: number, length: number) { return Math.abs(Math.floor(id * factor + id * id * 7)) % length; }
 
-export function DwellerAvatar({ id, size = 40, empty = false }: { id: number; size?: number; empty?: boolean }) {
+export function DwellerAvatar({ id, size = 40, empty = false, className = '' }: { id: number; size?: number; empty?: boolean; className?: string }) {
   if (empty) return <span className="slot-empty" style={{ width: size * .72, height: size }} />;
   const skin = SKIN[seeded(id, 13, SKIN.length)];
   const hair = HAIR[seeded(id, 23, HAIR.length)];
   const bob = seeded(id, 17, 2) === 0;
-  return <svg className="dweller-avatar" width={size * .82} height={size} viewBox="0 0 48 58" aria-hidden="true">
+  return <svg className={`dweller-avatar ${className}`} width={size * .82} height={size} viewBox="0 0 48 58" aria-hidden="true">
     <g stroke={ink} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
       <path d="M8 56q0-18 16-18t16 18" fill="#28618a"/><path d="M20 39h8v17h-8z" fill="#efbd37"/>
       <path d="M14 46l10-5 10 5-4 10H18z" fill="#397ba3"/><path d="M24 43v13" stroke="#efbd37"/>
@@ -25,9 +25,18 @@ export function DwellerAvatar({ id, size = 40, empty = false }: { id: number; si
 }
 export const Dweller = DwellerAvatar;
 
+export function DwellerPortrait({ id, size = 46, className = '' }: { id: number; size?: number; className?: string }) {
+  const [available, setAvailable] = useState(true);
+  const gender = id % 2 === 0 ? 'm' : 'f';
+  if (!available) return <DwellerAvatar id={id} size={size} className={className} />;
+  return <img className={`dweller-portrait ${className}`} src={`/assets/dweller_${gender}.png`} width={Math.round(size * .76)} height={size} alt="" onError={() => setAvailable(false)} />;
+}
+
 export function SpyAgent({ onClick }: { onClick: () => void }) {
+  const [portraitAvailable, setPortraitAvailable] = useState(true);
   return <button className="spy-button" aria-label="Открыть вербовку" onClick={onClick}>
-    <svg className="spy-svg" viewBox="0 0 250 370" role="img" aria-label="Шпион в плаще и шляпе-федоре">
+    {portraitAvailable && <img className="spy-photo" src="/assets/agent.png" alt="Агент Федора — шпион в плаще и шляпе" onError={() => setPortraitAvailable(false)} />}
+    {!portraitAvailable && <svg className="spy-svg" viewBox="0 0 250 370" role="img" aria-label="Шпион в плаще и шляпе-федоре">
       <defs>
         <linearGradient id="coat" x2="0" y2="1"><stop stopColor="#a8753c"/><stop offset="1" stopColor="#62452e"/></linearGradient>
         <linearGradient id="suit" x2="0" y2="1"><stop stopColor="#3d8ca9"/><stop offset="1" stopColor="#225778"/></linearGradient>
@@ -52,7 +61,7 @@ export function SpyAgent({ onClick }: { onClick: () => void }) {
         <path d="M71 213q17 16 39 12l-16 28-22-15m102-29q-16 17-38 13l16 29 22-17" fill="#d0aa70"/>
         <path d="M182 320l19-35 10 5-17 39z" fill="#b3c6bd"/><path d="M201 286l7-13 10 6-7 13z" fill="#d7e2da"/><path d="M198 296l8 4m-15 5 8 4m-13 5 8 4" stroke="#4e706e" strokeWidth="2"/>
       </g>
-    </svg>
+    </svg>}
   </button>;
 }
 
@@ -62,7 +71,7 @@ export function RoomIcon({ type }: { type: string }) {
   return <span className={`room-icon icon-${type}`}>{glyph[type] ?? '◆'}</span>;
 }
 
-export function RoomArt({ type }: { type: string }) {
+function RoomVectorArt({ type }: { type: string }) {
   const bg: Record<string, string> = { generator: '#252d2d', housing: '#403b30', diner: '#413326', purifier: '#23383b', trading_post: '#40372a' };
   return <svg viewBox="0 0 360 150" className={`roomart art-${type}`} preserveAspectRatio="xMidYMid slice" aria-label={names[type] ?? 'Отсек'}>
     <defs>
@@ -101,6 +110,19 @@ export function RoomArt({ type }: { type: string }) {
       <path d="M169 79h6V64h5v-7h6v7h5v15h6v7h-28z" fill="#c7c9bd"/><rect x="245" y="96" width="31" height="20" fill="#b38146"/><path d="M251 96v20m18-20v20m-18-11h18" stroke="#553a25" strokeWidth="3"/><circle cx="307" cy="106" r="9" fill="#f5c846" stroke="#a77124" strokeWidth="3"/>
     </g>}
   </svg>;
+}
+
+export function RoomArt({ type }: { type: string }) {
+  const [extension, setExtension] = useState<'jpg' | 'jpeg' | null>('jpg');
+  const [photoReady, setPhotoReady] = useState(false);
+  const key = type === 'trading_post' ? 'trading_post' : type;
+  const source = extension ? `/assets/${key}.${extension}` : null;
+  return <div className={`roomart asset-roomart ${photoReady ? 'photo-ready' : ''}`}>
+    {!photoReady && <RoomVectorArt type={type} />}
+    {source && <img className="room-photo" src={source} alt="" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(false); setExtension((current) => current === 'jpg' ? 'jpeg' : null); }} />}
+    <span className={`room-ambience ambience-${type}`} aria-hidden="true" />
+    {type === 'purifier' && <span className="asset-bubbles" aria-hidden="true"><i/><i/><i/><i/></span>}
+  </div>;
 }
 
 export function VaultDoor() {
