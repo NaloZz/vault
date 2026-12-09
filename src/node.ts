@@ -1,7 +1,7 @@
 import { serve } from '@hono/node-server';
-import app from './index';
-import { bot } from './bot';
-import { env } from './env';
+import app from './index.js';
+import { bot } from './bot.js';
+import { env } from './env.js';
 
 serve({ fetch: app.fetch, port: env.PORT }, (i) => console.log(`api on :${i.port}`));
 
