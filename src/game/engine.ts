@@ -3,7 +3,7 @@ import {
   ROOM_TYPES, RESOURCES, STORE_LIMIT, OFFLINE_CAP_HOURS, BASE_CAPACITY, REFERRAL_CAPACITY_CAP,
   ROOM_SLOTS_PER_LEVEL, BASE_EFFICIENCY, WORKER_BONUS,
   type Resources, type RoomType,
-} from './config';
+} from './config.js';
 
 export interface RoomLike { id: number; type: string; level: number }
 export interface DwellerLike { id: number; roomId: number | null }
