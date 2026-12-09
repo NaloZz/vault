@@ -2,12 +2,12 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { webhookCallback } from 'grammy';
 import { z } from 'zod';
-import { env } from './env';
-import { bot, inviteLink } from './bot';
-import { validateInitData, parseRef, type TgUser } from './auth';
+import { env } from './env.js';
+import { bot, inviteLink } from './bot.js';
+import { validateInitData, parseRef, type TgUser } from './auth.js';
 import {
   ensureUser, readView, buildRoom, upgradeRoom, assignDweller, recruitDweller, GameError,
-} from './game/service';
+} from './game/service.js';
 
 type Vars = { Variables: { tg: TgUser; startParam?: string } };
 
