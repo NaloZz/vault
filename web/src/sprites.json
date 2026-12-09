@@ -1,0 +1,74 @@
+{
+  "cap": [
+    "..kkkkkk..",
+    ".kyyyyyyk.",
+    "kyyyooyyyk",
+    "kyyooooyyk",
+    "kyyooooyyk",
+    "kyyyooyyyk",
+    ".kyyyyyyk.",
+    "..kkkkkk.."
+  ],
+  "water": [
+    "...kk...",
+    "...kk...",
+    "..kBBk..",
+    "..kBBk..",
+    ".kBBwBk.",
+    "kBBwBBBk",
+    "kBBBBBBk",
+    "kBBBBBBk",
+    ".kBBBBk.",
+    "..kkkk.."
+  ],
+  "food": [
+    ".kkkkkk.",
+    "kggggggk",
+    "kkkkkkkk",
+    "kooooook",
+    "kowwwwok",
+    "kowrrwok",
+    "kowwwwok",
+    "kooooook",
+    ".kkkkkk."
+  ],
+  "power": [
+    "....kkkk..",
+    "...kyyyyk.",
+    "..kyyyyk..",
+    ".kyyyyk...",
+    "kyyyyyyyyk",
+    ".kkkkyyyk.",
+    "....kyyk..",
+    "...kyyk...",
+    "...kyk....",
+    "...kk....."
+  ],
+  "wrench": [
+    ".kkkk...............",
+    "kggggk.......kkk.kkk",
+    "kg..gkkkkkkkkgggkggk",
+    "kg..ggggggggggggggk.",
+    "kggggkkkkkkkkgggggk.",
+    ".kkkk........kkkkk.."
+  ],
+  "pistol": [
+    "kkkkkkkkkkk.",
+    "kGGGGGGGGGGk",
+    "kggggggggggk",
+    "kkkkkkkkkkkk",
+    ".knnkkk.....",
+    ".knnnk......",
+    ".knnnk......",
+    ".knnnk......",
+    ".kkkkk......"
+  ],
+  "rifle": [
+    "...............kkkkkkk..",
+    "kkkkkkkkkkkkkkkGGGGGGGk.",
+    "knnnnnnkgggggggggggggggk",
+    "knnnnnnkkkkkkkkkkkkkkkkk",
+    ".kknnnk.kkkgk...........",
+    "..kkkkk..kkk............"
+  ]
+}
