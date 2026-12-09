@@ -1,11 +1,11 @@
 import { eq, and, sql } from 'drizzle-orm';
-import { db, type Tx } from '../db/client';
-import { users, vaults, rooms, dwellers } from '../db/schema';
-import * as G from './config';
+import { db, type Tx } from '../db/client.js';
+import { users, vaults, rooms, dwellers } from '../db/schema.js';
+import * as G from './config.js';
 import {
   production, settleResources, capacityOf, buildCost, upgradeCost, recruitCost,
   canAfford, pay, workersIn, slotsOf, type Cost,
-} from './engine';
+} from './engine.js';
 
 export class GameError extends Error {
   constructor(public code: string) { super(code); }
