@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/node.ts",
-    "build": "tsup src/index.ts --format esm --out-dir api",
+    "build": "tsup src/index.ts --no-config --format esm --out-dir api",
     "start": "node dist/node.js",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
