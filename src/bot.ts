@@ -1,7 +1,7 @@
 import { Bot, InlineKeyboard } from 'grammy';
-import { env } from './env';
-import { ensureUser } from './game/service';
-import { parseRef } from './auth';
+import { env } from './env.js';
+import { ensureUser } from './game/service.js';
+import { parseRef } from './auth.js';
 
 export const bot = new Bot(env.BOT_TOKEN);
 
