@@ -21,29 +21,6 @@ function Sheet({ onClose, children, className = '' }: { onClose: () => void; chi
 }
 function PeopleMark() { return <svg className="people-pixel" viewBox="0 0 20 18" shapeRendering="crispEdges" aria-hidden="true"><path fill="#f4ce71" d="M2 5h5V1h5v4h5v5h-3v7H5v-7H2zM0 13h4v4H0zm16 0h4v4h-4z"/><path fill="#33291d" d="M4 4h3V2H4zm8 0h3V2h-3z"/></svg>; }
 function VaultCrest() { return <svg className="vault-crest" viewBox="0 0 84 64" role="img" aria-label="Герб убежища"><path d="M28 18 4 8l11 19L2 31l24 8M56 18l24-10-11 19 13 4-24 8" fill="#2e5f96" stroke="#19130f" strokeWidth="3" strokeLinejoin="round"/><path d="M42 4 47 15l12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f6d46d" stroke="#17120e" strokeWidth="2.5"/><path d="M23 30 42 23l19 7-4 27-15 5-15-5z" fill="#f3c546" stroke="#17120e" strokeWidth="4"/><path d="M29 34 42 29l13 5v18l-13 5-13-5z" fill="#2a659e" stroke="#f7e4a5" strokeWidth="2"/><circle cx="42" cy="43" r="6" fill="#f4d673" stroke="#18130f" strokeWidth="2"/><path d="M42 35v16m-8-8h16" stroke="#18130f" strokeWidth="2"/></svg>; }
-function SvgFilters() { return <svg className="svg-filters" aria-hidden="true" focusable="false"><defs>
-  <filter id="paper-grunge" x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="7" result="paperNoise"/>
-    <feDisplacementMap in="SourceGraphic" in2="paperNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="roughPaper"/>
-    <feColorMatrix in="paperNoise" type="saturate" values="0" result="monoGrain"/>
-    <feComponentTransfer in="monoGrain" result="softGrain"><feFuncA type="table" tableValues="0 0.13"/></feComponentTransfer>
-    <feBlend in="roughPaper" in2="softGrain" mode="multiply" result="grainedPaper"/>
-    <feMorphology in="SourceAlpha" operator="erode" radius="7" result="innerPaper"/>
-    <feComposite in="SourceAlpha" in2="innerPaper" operator="out" result="edgeWear"/>
-    <feGaussianBlur in="edgeWear" stdDeviation="5" result="softEdgeWear"/>
-    <feFlood floodColor="#4a2c15" floodOpacity="0.28" result="wearTone"/>
-    <feComposite in="wearTone" in2="softEdgeWear" operator="in" result="paperVignette"/>
-    <feBlend in="grainedPaper" in2="paperVignette" mode="multiply" result="finalPaper"/>
-    <feComposite in="finalPaper" in2="SourceGraphic" operator="over"/>
-  </filter>
-  <filter id="ink-outline" x="-35%" y="-35%" width="170%" height="170%" colorInterpolationFilters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="1.8" result="expandedInk"/>
-    <feFlood floodColor="#17120e" result="inkColor"/>
-    <feComposite in="inkColor" in2="expandedInk" operator="in" result="inkBorder"/>
-    <feMerge><feMergeNode in="inkBorder"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</defs></svg>; }
-
 export default function App() {
   const [view, setView] = useState<VaultView | null>(null);
   const [tab, setTab] = useState<'vault' | 'dwellers' | 'friends'>('vault');
@@ -116,9 +93,8 @@ export default function App() {
   for (let i = 0; i < view.rooms.length; i += 2) floors.push([view.rooms[i], view.rooms[i + 1]]);
 
   return <div className="app">
-    <SvgFilters />
     <header className="topbar">
-      <div className="brand"><div className="crest"><VaultCrest/></div><div><b>УБЕЖИЩЕ</b><small>ВЫЖИВАЙ. СТРОЙ. РАСТИ.</small></div></div>
+      <div className="brand"><div className="crest"><VaultCrest/></div><div><b>УБЕЖИЩЕ <span>101</span></b><small>ВЫЖИВАЙ. СТРОЙ. РАСТИ.</small></div></div>
       <div className="resource-row">
         {HUD_ORDER.map((key) => {
           const isPopulation = key === 'population';
@@ -136,8 +112,8 @@ export default function App() {
     </header>
 
     <main className="world">
-      <aside className="story-panel paper-grunge">
-        <div className="panel-rivets" aria-hidden="true"><i/><i/><i/><i/></div>
+      <aside className="story-panel">
+        <img className="flag-art" src="/assets/flag.png" alt="" />
         <div className="story-tag">ЗАСЕКРЕЧЕНО <span>★</span></div>
         <button className="speech" onClick={() => { setTip((tip + 1) % tips.length); buzz('light'); }}><span className="speech-mark">РАПОРТ АГЕНТА</span>{tips[tip]}<i/></button>
         <SpyAgent onClick={() => setRecruiting(true)}/>
@@ -150,10 +126,11 @@ export default function App() {
         <div className="vault-title"><div className="title-mark"><VaultDoor/></div><div><h1>УБЕЖИЩЕ</h1><span>СЕКТОР 01 <i/> УРОВЕНЬ ЖИЗНЕОБЕСПЕЧЕНИЯ: СТАБИЛЕН</span></div><div className="title-light"/></div>
         <div className="bunker-scroll"><div className="bunker">
           {floors.length === 0 && <div className="empty-vault"><p>Глубоко под землёй ждёт ваш первый отсек.</p><button className="gold-button" onClick={() => setBuilding(true)}>＋ Построить первый отсек</button></div>}
+          <div className="elevator-shaft"><div className="lift-cap"><i/></div><div className="lift-rail rail-left"/><div className="lift-rail rail-right"/><div className="lift-cable cable-left"/><div className="lift-cable cable-right"/><div className="shaft-line"/><div className="elevator-cabin"><div className="lift-window"><i/></div><span>V</span><div className="lift-controls"><i/><i/></div></div><div className="elevator-sign">ЛИФТ</div></div>
           {floors.map((pair, floorIndex) => <div className="floor-row" key={floorIndex}>
             <div className="floor-side"><span>ЭТАЖ {String(floors.length - floorIndex).padStart(2, '0')}</span><i/></div>
             {pair[0] ? <RoomCard room={pair[0]} name={nameOf(pair[0].type)} dwellers={view.dwellers.filter((d) => d.roomId === pair[0]!.id)} onClick={() => openRoom(pair[0]!)} /> : <div className="room-placeholder"/>}
-            <div className="elevator"><div className="lift-cap"><i/></div><div className="lift-rail rail-left"/><div className="lift-rail rail-right"/><div className="lift-cable cable-left"/><div className="lift-cable cable-right"/><div className="shaft-line"/><div className="elevator-cabin"><div className="lift-window"><i/></div><span>V</span><div className="lift-controls"><i/><i/></div></div><div className="elevator-sign">ЛИФТ</div></div>
+            <div className="shaft-spacer"/>
             <div className="floor-gauge" aria-hidden="true"><i/></div>
             {pair[1] ? <RoomCard room={pair[1]} name={nameOf(pair[1].type)} dwellers={view.dwellers.filter((d) => d.roomId === pair[1]!.id)} onClick={() => openRoom(pair[1]!)} /> : <button className="add-room" onClick={() => setBuilding(true)}><span>＋</span> НОВЫЙ ОТСЕК</button>}
           </div>)}
@@ -162,7 +139,7 @@ export default function App() {
         <div className="vault-footer"><span><i className="status-dot"/> СИСТЕМЫ В НОРМЕ</span><span>КОМАНДНЫЙ УРОВЕНЬ <b>01</b></span></div>
       </section>
 
-      <aside className="mission-panel paper-grunge"><div className="panel-rivets" aria-hidden="true"><i/><i/><i/><i/></div><div className="mission-head"><span>ЦЕЛЬ СМЕНЫ</span><b>01</b></div><div className="mission-card"><div className="check-square">✓</div><div><b>Развивай убежище</b><small>Улучшай отсеки и помогай жителям.</small></div></div><div className="mission-stat"><span>НАСЕЛЕНИЕ</span><b>{view.population} / {view.capacity}</b><div><i style={{ width: `${Math.min(100, view.population / Math.max(1, view.capacity) * 100)}%` }}/></div></div><button className="agent-poster" onClick={() => setRecruiting(true)}><span className="poster-stars">★ · ★ · ★</span><b>ВЕРБОВКА<br/>АГЕНТОВ</b><span className="poster-stamp">СЕКРЕТНО<br/><strong>V-101</strong></span><small>Каждый друг важен</small></button></aside>
+      <aside className="mission-panel"><div className="mission-head"><span>ЦЕЛЬ СМЕНЫ</span><b>01</b></div><div className="mission-card"><div className="check-square">✓</div><div><b>Развивай убежище</b><small>Улучшай отсеки и помогай жителям.</small></div></div><div className="mission-stat"><span>НАСЕЛЕНИЕ</span><b>{view.population} / {view.capacity}</b><div><i style={{ width: `${Math.min(100, view.population / Math.max(1, view.capacity) * 100)}%` }}/></div></div><div className="referral-mini"><span>ДРУЗЬЯ</span><b>{view.referral.count}/{view.referral.cap}</b><div><i style={{ width: `${Math.min(100, view.referral.count / Math.max(1, view.referral.cap) * 100)}%` }}/></div></div><button className="agent-poster" onClick={() => setRecruiting(true)}><span className="poster-stars">★ · ★ · ★</span><b>ВЕРБОВКА<br/>АГЕНТОВ</b><span className="poster-stamp">СЕКРЕТНО<br/><strong>V-101</strong></span><small>Каждый друг важен</small></button></aside>
     </main>
 
     <nav className="dock" aria-label="Действия убежища">

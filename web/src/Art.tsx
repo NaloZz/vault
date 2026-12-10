@@ -40,9 +40,8 @@ export function SpyAgent({ onClick }: { onClick: () => void }) {
       <defs>
         <linearGradient id="coat" x2="0" y2="1"><stop stopColor="#a8753c"/><stop offset="1" stopColor="#62452e"/></linearGradient>
         <linearGradient id="suit" x2="0" y2="1"><stop stopColor="#3d8ca9"/><stop offset="1" stopColor="#225778"/></linearGradient>
-        <filter id="shadow"><feDropShadow dx="3" dy="5" stdDeviation="3" floodColor="#100d0a" floodOpacity=".65"/></filter>
       </defs>
-      <g className="spy-breathe" stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" filter="url(#shadow)">
+      <g className="spy-breathe" stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
         <path d="M68 174Q33 207 27 335l45 15 53-14 53 14 44-17q-5-118-54-160z" fill="url(#coat)"/>
         <path d="M91 164h72l27 173h-98z" fill="url(#suit)"/>
         <path d="M117 169h25l9 168h-43z" fill="#efbd37"/><path d="M118 196h25m-26 23h26m-26 23h26" stroke="#f8d56b" strokeWidth="3"/>
@@ -84,25 +83,25 @@ function RoomVectorArt({ type }: { type: string }) {
     {type === 'generator' && <g>
       <rect x="18" y="58" width="42" height="68" rx="4" fill="#746347" stroke="#d4b76f" strokeWidth="4"/><rect x="25" y="70" width="28" height="18" fill="#1d2826"/><path d="M30 79h17m-17 5h9" stroke="#98bc70" strokeWidth="3"/>
       <circle cx="188" cy="79" r="62" fill="#473c2c" stroke="#d4b76f" strokeWidth="8"/><circle cx="188" cy="79" r="48" fill="#ad7827" stroke="#f0ca56" strokeWidth="4"/>
-      <g className="turbine"><path d="M188 76Q165 48 176 34q12-14 17 38Q218 52 230 66q9 14-34 21 22 25 8 36-14 9-21-34-21 29-34 17-11-13 29-28-33-16-26-30 8-14 36 28z" fill="#f3c44f" stroke="#70491c" strokeWidth="3"/></g><circle cx="188" cy="79" r="10" fill="#fff0a1"/>
-      <rect x="275" y="49" width="58" height="77" rx="5" fill="#544634" stroke="#c6a75c" strokeWidth="4"/><path d="M286 66h37m-37 13h29m-29 13h36" stroke="#dfbd69" strokeWidth="4"/><circle className="power-light" cx="311" cy="39" r="10" fill="#a5ee53"/>
+      <g><path d="M188 76Q165 48 176 34q12-14 17 38Q218 52 230 66q9 14-34 21 22 25 8 36-14 9-21-34-21 29-34 17-11-13 29-28-33-16-26-30 8-14 36 28z" fill="#f3c44f" stroke="#70491c" strokeWidth="3"/></g><circle cx="188" cy="79" r="10" fill="#fff0a1"/>
+      <rect x="275" y="49" width="58" height="77" rx="5" fill="#544634" stroke="#c6a75c" strokeWidth="4"/><path d="M286 66h37m-37 13h29m-29 13h36" stroke="#dfbd69" strokeWidth="4"/><circle cx="311" cy="39" r="10" fill="#a5ee53"/>
       <path d="M62 113h210" stroke="#d1a644" strokeWidth="5"/>
     </g>}
     {type === 'housing' && <g>
       <rect x="28" y="24" width="128" height="95" fill="#665238" stroke="#d0aa62" strokeWidth="5"/><path d="M32 70h120M42 28v88m98-88v88" stroke="#cfad6b" strokeWidth="5"/>
       <rect x="48" y="39" width="86" height="25" rx="5" fill="#d6c69b"/><rect x="48" y="83" width="86" height="25" rx="5" fill="#d6c69b"/><path d="M54 55h28m-28 44h28" stroke="#638399" strokeWidth="8"/>
       <rect x="198" y="84" width="105" height="34" fill="#714c32" stroke="#d6ac5f" strokeWidth="4"/><path d="M208 84V68h84v16" fill="#553a29" stroke="#d6ac5f" strokeWidth="4"/><path d="M238 84V69" stroke="#d6ac5f" strokeWidth="3"/>
-      <path d="M249 29v34m-18-3h37" stroke="#c9a44e" strokeWidth="4"/><path d="M232 59q18-32 37 0z" fill="#f4c95c"/><path className="heart-float" d="M317 39c-12-17-32 0 0 23 32-23 12-40 0-23z" fill="#ef7770" stroke="#f2d5a5" strokeWidth="3"/>
+      <path d="M249 29v34m-18-3h37" stroke="#c9a44e" strokeWidth="4"/><path d="M232 59q18-32 37 0z" fill="#f4c95c"/><path d="M317 39c-12-17-32 0 0 23 32-23 12-40 0-23z" fill="#ef7770" stroke="#f2d5a5" strokeWidth="3"/>
     </g>}
     {type === 'diner' && <g>
       <rect x="22" y="24" width="112" height="42" fill="#292621" stroke="#ba9251" strokeWidth="4"/><path d="M32 42h90M32 55h90" stroke="#8f7044" strokeWidth="3"/><rect x="46" y="31" width="18" height="12" fill="#bf853b"/><rect x="80" y="30" width="30" height="14" fill="#d9bc79"/>
       <rect x="32" y="83" width="292" height="21" rx="4" fill="#a94f31" stroke="#e2b75d" strokeWidth="4"/><path d="M58 104v30m245-30v30" stroke="#d3ad65" strokeWidth="6"/><rect x="222" y="52" width="90" height="31" rx="4" fill="#44413b" stroke="#c6a961" strokeWidth="4"/><circle cx="244" cy="68" r="8" fill="#eabf47"/><circle cx="276" cy="68" r="8" fill="#eabf47"/>
-      <path className="steam steam-one" d="M245 50q-12-13 0-22t0-19M274 50q-12-13 0-22t0-19M299 50q-12-13 0-22t0-19" fill="none" stroke="#f5e8c5" strokeWidth="5" opacity=".55"/>
+      <path d="M245 50q-12-13 0-22t0-19M274 50q-12-13 0-22t0-19M299 50q-12-13 0-22t0-19" fill="none" stroke="#f5e8c5" strokeWidth="5" opacity=".55"/>
       <rect x="155" y="76" width="44" height="8" fill="#edc964"/><circle cx="167" cy="78" r="4" fill="#fcf0bd"/>
     </g>}
     {type === 'purifier' && <g>
       <rect x="23" y="54" width="45" height="70" rx="5" fill="#665a43" stroke="#d2ae65" strokeWidth="4"/><rect x="32" y="66" width="27" height="21" fill="#2b3936"/><path d="M37 75h17" stroke="#91d2c7" strokeWidth="3"/>
-      {[105,181,257].map((x, i) => <g key={x}><rect x={x} y="28" width="51" height="100" rx="18" fill="#b5d4c9" fillOpacity=".28" stroke="#dbd1a8" strokeWidth="5"/><path d={`M${x+5} 80h41v27q0 16-20 16t-21-16z`} fill="url(#water)"/><path d={`M${x+11} 39v29`} stroke="#f1f5df" strokeWidth="5" opacity=".55"/><circle className={`bubble bubble-${i}`} cx={x+26} cy="104" r="4" fill="#d9ffff"/><circle cx={x+25} cy="15" r="8" fill="#a8ef75" stroke="#5b7740" strokeWidth="3"/></g>)}
+      {[105,181,257].map((x, i) => <g key={x}><rect x={x} y="28" width="51" height="100" rx="18" fill="#b5d4c9" fillOpacity=".28" stroke="#dbd1a8" strokeWidth="5"/><path d={`M${x+5} 80h41v27q0 16-20 16t-21-16z`} fill="url(#water)"/><path d={`M${x+11} 39v29`} stroke="#f1f5df" strokeWidth="5" opacity=".55"/><circle cx={x+26} cy="104" r="4" fill="#d9ffff"/><circle cx={x+25} cy="15" r="8" fill="#a8ef75" stroke="#5b7740" strokeWidth="3"/></g>)}
     </g>}
     {type === 'trading_post' && <g shapeRendering="crispEdges">
       <path d="M25 30h309v16H25z" fill="#a94e31" stroke="#deb557" strokeWidth="4"/><path d="M38 46v48m75-48v48m75-48v48m75-48v48" stroke="#ad8650" strokeWidth="5"/><rect x="25" y="92" width="310" height="27" fill="#815632" stroke="#d4ac58" strokeWidth="4"/>
@@ -120,9 +119,6 @@ export function RoomArt({ type }: { type: string }) {
   return <div className={`roomart asset-roomart ${photoReady ? 'photo-ready' : ''}`}>
     {!photoReady && <RoomVectorArt type={type} />}
     {source && <img className="room-photo" src={source} alt="" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(false); setExtension((current) => current === 'jpg' ? 'jpeg' : null); }} />}
-    <span className={`room-ambience ambience-${type}`} aria-hidden="true" />
-    {type === 'purifier' && <span className="asset-bubbles" aria-hidden="true"><i/><i/><i/><i/></span>}
-    {type === 'diner' && <span className="asset-steam" aria-hidden="true"><i/><i/><i/></span>}
   </div>;
 }
 
