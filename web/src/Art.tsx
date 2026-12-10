@@ -122,6 +122,7 @@ export function RoomArt({ type }: { type: string }) {
     {source && <img className="room-photo" src={source} alt="" onLoad={() => setPhotoReady(true)} onError={() => { setPhotoReady(false); setExtension((current) => current === 'jpg' ? 'jpeg' : null); }} />}
     <span className={`room-ambience ambience-${type}`} aria-hidden="true" />
     {type === 'purifier' && <span className="asset-bubbles" aria-hidden="true"><i/><i/><i/><i/></span>}
+    {type === 'diner' && <span className="asset-steam" aria-hidden="true"><i/><i/><i/></span>}
   </div>;
 }
 
