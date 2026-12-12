@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Pixelify+Sans:wght@600&display=swap');
+:root{--bg:#1b120c;--panel:#2c2118;--line:#8a6a3c;--dim:#c4ab80;--hi:#ffe9b8;--warn:#ff8a5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;background:#000;overflow:hidden}
+body{color:var(--hi);font:13px/1.45 'IBM Plex Mono',monospace}
+.device{height:100%;padding:8px;background:linear-gradient(145deg,#3a3f36,#14170f 60%,#2a2e25);padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.screen{position:relative;height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#4a2c1a,var(--bg) 80%);border:3px solid #000;border-radius:18px;overflow:hidden;text-shadow:0 0 6px #0008}
+h1,h2{font-family:'Pixelify Sans',monospace;font-weight:600;line-height:1.1}
+h1{font-size:22px}h2{font-size:20px}
+header{padding:10px 12px;border-bottom:2px solid var(--line)}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px 10px;margin-top:6px}
+.meter{font-size:10px;color:var(--dim)}
+.meter b{display:block;font-size:14px;color:var(--hi)}.meter small{color:var(--dim);font-weight:400}
+.meter i{display:block;height:6px;border:1px solid var(--line)}.meter u{display:block;height:100%;background:var(--hi)}
+.meter em{font-style:normal}.meter.low b{color:var(--warn)}.meter.low u{background:var(--warn)}
+main{flex:1;overflow-y:auto;padding:10px}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer;text-shadow:inherit}
+button:focus-visible,select:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}
+.goal{width:100%;text-align:left;border-style:dashed;margin-bottom:10px}
+.cursor{display:inline-block;width:8px;height:1em;margin-left:4px;vertical-align:-2px;background:var(--hi);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bunker{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:8px;max-width:900px;margin:auto;background:linear-gradient(90deg,transparent calc(50% - 6px),var(--line) 0 calc(50% - 4px),transparent 0 calc(50% + 4px),var(--line) 0 calc(50% + 6px),transparent 0)}
+.room{display:flex;flex-direction:column;padding:4px;border-width:2px;text-align:left;min-width:0}
+.room-head{display:flex;justify-content:space-between;gap:4px;font-size:11px}
+.room-view{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#000}
+.room-view .roomart{position:absolute;inset:0;filter:saturate(1.2) brightness(1.08)}
+.room-view svg,.room-photo{width:100%;height:100%;object-fit:cover}
+.cast{position:absolute;inset:auto 0 0 0;height:48px}
+.room-foot{font-size:11px;color:var(--dim)}
+.room.empty{justify-content:center;text-align:center;border-style:dashed;color:var(--dim);min-height:110px}
+section{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:10px}
+.big{border:2px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.on,.primary{background:var(--hi);color:#2a1a08;text-shadow:none;font-weight:600}
+.cost{display:block;font-size:11px;white-space:pre-wrap;font-weight:400}
+.row{display:flex;align-items:center;gap:10px;text-align:left;border-bottom:1px solid var(--line);padding:6px}
+.row>span:not(.thumb){flex:1}.row small{display:block;color:var(--dim)}
+.thumb{width:96px;flex:none}
+select{max-width:46%}
+code{display:block;padding:8px;border:1px dashed var(--line);word-break:break-all}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-top:2px solid var(--line)}
+.toast{position:absolute;left:12px;right:12px;bottom:66px;padding:8px;background:var(--panel);border:1px solid var(--warn);color:var(--warn);z-index:8}
+.toast.gain{border-color:var(--hi);color:var(--hi)}
+.boot{padding:24px}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+.on,.primary,nav .on{background:linear-gradient(#ffd97a,#d99a2b);border-color:#ffe9b8}
+.room-head{background:#9a3326;padding:2px 6px;border-radius:3px;color:#fff3d6}
+nav button{border-width:2px;box-shadow:0 3px 0 #000;font-weight:600}
+button:active:not(:disabled){transform:translateY(2px)}
+section{background:#06180b;color:#8dffab;border:3px solid #000;border-radius:12px;padding:12px;animation:up .25s ease-out;--panel:#0a2412;--line:#1f7a3c;--dim:#55b873;--hi:#8dffab}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.lift{position:absolute;left:calc(50% - 8px);top:0;width:16px;height:30px;background:#ffd97a;border:2px solid #000;animation:lift 7s ease-in-out infinite alternate}
+@keyframes lift{to{top:calc(100% - 30px)}}
+.bunker{position:relative}
+.cast>svg{position:absolute;bottom:2px;left:0;animation:walk 9s linear infinite alternate}
+.cast>svg:nth-child(2){animation-duration:12s;animation-delay:-5s}.cast>svg:nth-child(3){animation-duration:15s;animation-delay:-9s}
+@keyframes walk{from{left:4%}to{left:80%}}
+.leg{transform-origin:12px 30px;animation:step .5s ease-in-out infinite alternate}.leg+.leg{animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx i{position:absolute;bottom:35%;width:8px;height:8px;border-radius:50%;animation:rise 2.4s ease-in infinite;opacity:0}
+.fx i:nth-child(1){left:32%}.fx i:nth-child(2){left:50%;animation-delay:.8s}.fx i:nth-child(3){left:68%;animation-delay:1.6s}
+.fx-purifier i{background:#8ff}.fx-diner i{background:#fff9}.fx-trading_post i{background:#ffd23f}
+.fx-housing i{background:#ff6b81}
+.fx-generator{background:radial-gradient(circle at 50% 50%,#ffb52e88,transparent 35%);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes rise{20%{opacity:.9}to{transform:translateY(-40px);opacity:0}}
+@keyframes pulse{to{opacity:.2}}
+.mole-pop{position:absolute;right:6px;bottom:18px;z-index:2;animation:pop 9s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:translateY(100%) scale(0)}10%,85%{transform:none}}
+.toast{animation:up .2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
